@@ -1,4 +1,4 @@
-package com.cupelo.http;
+package com.coupelo.http;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

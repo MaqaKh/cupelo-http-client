@@ -1,4 +1,4 @@
-package com.cupelo.http;
+package com.coupelo.http;
 
 import java.io.Closeable;
 import java.io.IOException;
