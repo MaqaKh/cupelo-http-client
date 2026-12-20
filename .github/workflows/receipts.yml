@@ -1,0 +1,30 @@
+name: Receipts
+
+# Fix PRs must show a test that fails before the fix and passes after.
+# Advisory mode: it posts a receipt comment and never fails the build.
+# https://github.com/marketplace/actions/receipts-no-proof-no-merge
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # Receipts needs the base commit too
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - uses: MaqaKh/pr-receipts@v0.1.0
+        with:
+          preset: maven
+          mode: advisory
